@@ -175,6 +175,26 @@ script = ExtResource("1_3mqji")
 TextInput = NodePath("../../NumberInputted")
 Representation = 13
 
+[node name="Button15" type="Button" parent="Input/Buttons" unique_id=1809753965 node_paths=PackedStringArray("TextInput")]
+offset_left = 567.0
+offset_top = 321.0
+offset_right = 629.0
+offset_bottom = 358.0
+text = "SetMin"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 14
+
+[node name="Button16" type="Button" parent="Input/Buttons" unique_id=1445089018 node_paths=PackedStringArray("TextInput")]
+offset_left = 648.0
+offset_top = 322.0
+offset_right = 714.0
+offset_bottom = 359.0
+text = "SetMax"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 15
+
 [node name="Configuration" type="Node" parent="." unique_id=1763673862]
 
 [node name="ConfigurationManager" type="Node" parent="Configuration" unique_id=2086889197 node_paths=PackedStringArray("Min", "Max")]

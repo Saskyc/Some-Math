@@ -17,4 +17,7 @@ public enum ActionRepresentation
     Clear,
     Enter,
     ChangeSign,
+    
+    SetMin,
+    SetMax,
 }

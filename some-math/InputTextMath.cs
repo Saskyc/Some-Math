@@ -6,6 +6,7 @@ namespace SomeMath;
 
 public partial class InputTextMath : Godot.RichTextLabel
 {
+	public ConfigManager Config;
 	public ScoreManager Score;
 	public NumberGeneratorManager Generator;
 	
@@ -88,6 +89,17 @@ public partial class InputTextMath : Godot.RichTextLabel
 				Score.SetLabels();
 				Generator.Generate();
 				Number = 0;
+				break;
+			
+			case ActionRepresentation.SetMin:
+				if (Number > Config.MaxGenerator) break;
+				Config.MinGenerator = Number;
+				Generator.Generate();
+				break;
+			case ActionRepresentation.SetMax:
+				if (Number < Config.MinGenerator) break;
+				Config.MaxGenerator = Number;
+				Generator.Generate();
 				break;
 		}
 	}

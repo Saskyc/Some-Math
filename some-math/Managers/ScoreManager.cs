@@ -4,8 +4,8 @@ namespace SomeMath.Managers;
 
 public partial class ScoreManager : Godot.Node, IManager
 {
-	[Export] public Label RightLabel;
-	[Export] public Label WrongLabel;
+	[Export] public RichTextLabel RightLabel;
+	[Export] public RichTextLabel WrongLabel;
 	
 	public int Right = 0;
 	public int Wrong = 0;
