@@ -6,11 +6,12 @@ namespace SomeMath;
 
 public partial class NumberConfig : RichTextLabel
 {
+	public PauseManager PauseManager;
 	public ConfigManager ConfigManager;
 	public NumberGeneratorManager GeneratorManager;
 	
-	[Export] public DynamicButtonActions Less;
-	[Export] public DynamicButtonActions More;
+	[Export] public Bases.DynamicButtonActions Less;
+	[Export] public Bases.DynamicButtonActions More;
 	[Export] public Label Label;
 
 	public void OnManager(Type type)
@@ -21,6 +22,7 @@ public partial class NumberConfig : RichTextLabel
 		
 			Less.AddAction(() =>
 			{
+				if (PauseManager.Paused) return;
 				if (this == ConfigManager.Max &&
 					ConfigManager.MaxGenerator - 1 < ConfigManager.MinGenerator)
 				{
@@ -33,6 +35,7 @@ public partial class NumberConfig : RichTextLabel
 		
 			More.AddAction(() =>
 			{
+				if (PauseManager.Paused) return;
 				if (this == ConfigManager.Min &&
 					ConfigManager.MinGenerator + 1 > ConfigManager.MaxGenerator)
 				{

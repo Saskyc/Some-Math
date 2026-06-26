@@ -1,31 +1,33 @@
+using System.Reflection;
 using Godot;
+using SomeMath.Attributes;
+using SomeMath.Bases;
 
 namespace SomeMath.Managers;
 
-public partial class ScoreManager : Godot.Node, IManager
+public partial class ScoreManager : Godot.Node, IManager, IReflectionMethods
 {
-	[Export] public RichTextLabel RightLabel;
-	[Export] public RichTextLabel WrongLabel;
+	[Child] public RichTextLabel Right;
+	[Child] public RichTextLabel Wrong;
 	
-	public int Right = 0;
-	public int Wrong = 0;
-
-	public override void _Ready()
-	{
-		SetLabels();
-		base._Ready();
-	}
+	public int RightCount = 0;
+	public int WrongCount = 0;
 
 	public void Clear()
 	{
-		Right = 0;
-		Wrong = 0;
+		RightCount = 0;
+		WrongCount = 0;
 		SetLabels();
 	}
 
 	public void SetLabels()
 	{
-		RightLabel.Text = "Right: " + Right;
-		WrongLabel.Text = "Wrong: " + Wrong;
+		Right.Text = "Right: " + RightCount;
+		Wrong.Text = "Wrong: " + WrongCount;
+	}
+
+	public void OnAllChildrenLoaded()
+	{
+		SetLabels();
 	}
 }

@@ -1,5 +1,3 @@
-﻿using SomeMath.Managers;
-
-namespace SomeMath;
+﻿namespace SomeMath.Bases;
 
 public interface IManager;

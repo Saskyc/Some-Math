@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://cacknxuwuhlge" path="res://TestButton.cs" id="1_3mqji"]
 [ext_resource type="Script" uid="uid://c0n71sofpqhdl" path="res://Managers/UltimateManager.cs" id="1_a814b"]
 [ext_resource type="Script" uid="uid://bcartmrookg0" path="res://InputTextMath.cs" id="1_x4av3"]
+[ext_resource type="Script" uid="uid://4ucam8xwtp0o" path="res://Managers/PauseManager.cs" id="2_4mcbk"]
 [ext_resource type="Script" uid="uid://dkouahtbl2qb" path="res://Managers/InputManager.cs" id="2_5crlr"]
+[ext_resource type="Texture2D" uid="uid://ck7ly7b36c0p2" path="res://Red_flag.svg" id="3_mctxq"]
 [ext_resource type="Script" uid="uid://dwc655sq4egw8" path="res://Managers/ConfigManager.cs" id="4_5crlr"]
 [ext_resource type="Script" uid="uid://bwatwycxlrwck" path="res://NumberConfig.cs" id="5_hbc2u"]
 [ext_resource type="Script" uid="uid://cw1ov1lm1mota" path="res://Bases/DynamicButtonActions.cs" id="7_5crlr"]
@@ -15,6 +17,58 @@
 
 [node name="Node2D" type="Node2D" unique_id=984255980]
 script = ExtResource("1_a814b")
+
+[node name="PauseManager" type="Node" parent="." unique_id=2142881805]
+script = ExtResource("2_4mcbk")
+
+[node name="Background" type="Sprite2D" parent="PauseManager" unique_id=299030242]
+z_index = 1
+position = Vector2(494.00003, 305.75)
+scale = Vector2(0.40300006, 0.42083338)
+texture = ExtResource("3_mctxq")
+
+[node name="GeneralLabel" type="RichTextLabel" parent="PauseManager" unique_id=763039019]
+z_index = 2
+offset_left = 377.0
+offset_top = 187.0
+offset_right = 608.0
+offset_bottom = 244.0
+theme_override_font_sizes/normal_font_size = 35
+text = "WRONG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TheProblem" type="RichTextLabel" parent="PauseManager" unique_id=1923650198]
+z_index = 2
+offset_left = 222.0
+offset_top = 234.165
+offset_right = 764.0
+offset_bottom = 291.16504
+theme_override_font_sizes/normal_font_size = 35
+text = "Math Problem"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CorrectAnswer" type="RichTextLabel" parent="PauseManager" unique_id=1277909404]
+z_index = 2
+offset_left = 222.0
+offset_top = 284.555
+offset_right = 764.0
+offset_bottom = 341.5548
+theme_override_font_sizes/normal_font_size = 35
+text = "Correct Answer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="PauseManager" unique_id=1562398854]
+z_index = 3
+offset_left = 423.85
+offset_top = 357.655
+offset_right = 556.85
+offset_bottom = 410.655
+theme_override_font_sizes/font_size = 32
+text = "Confirm"
+script = ExtResource("7_5crlr")
 
 [node name="Input" type="Node" parent="." unique_id=792164889]
 script = ExtResource("2_5crlr")
@@ -321,10 +375,8 @@ text = "*"
 script = ExtResource("9_p5x2j")
 Mode = 2
 
-[node name="NumberGenerator" type="Node" parent="." unique_id=2073617392 node_paths=PackedStringArray("Problem", "GenerateButton")]
+[node name="NumberGenerator" type="Node" parent="." unique_id=2073617392]
 script = ExtResource("10_yvb8b")
-Problem = NodePath("MathProblem")
-GenerateButton = NodePath("Generate")
 
 [node name="LabelGenerated" type="Label" parent="NumberGenerator" unique_id=1948525274]
 offset_left = 412.0
@@ -343,7 +395,7 @@ offset_bottom = 237.0
 theme_override_font_sizes/font_size = 35
 horizontal_alignment = 1
 
-[node name="Generate" type="Button" parent="NumberGenerator" unique_id=2019596100]
+[node name="GenerateButton" type="Button" parent="NumberGenerator" unique_id=2019596100]
 offset_left = 655.0
 offset_top = 383.0
 offset_right = 792.0
@@ -351,15 +403,13 @@ offset_bottom = 424.0
 text = "Generate"
 script = ExtResource("7_5crlr")
 
-[node name="Score" type="Node" parent="." unique_id=539866113 node_paths=PackedStringArray("RightLabel", "WrongLabel")]
+[node name="Score" type="Node" parent="." unique_id=539866113]
 script = ExtResource("11_yvb8b")
-RightLabel = NodePath("Right")
-WrongLabel = NodePath("Wrong")
 
 [node name="Right" type="RichTextLabel" parent="Score" unique_id=432630716]
-offset_left = 909.0
+offset_left = 809.0
 offset_top = 111.0
-offset_right = 1145.0
+offset_right = 1128.0
 offset_bottom = 181.0
 theme_override_font_sizes/normal_font_size = 50
 text = "Right: 0"
@@ -367,10 +417,10 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Wrong" type="RichTextLabel" parent="Score" unique_id=222712078]
-offset_left = 832.0
-offset_top = 44.0
-offset_right = 1151.0
-offset_bottom = 126.0
+offset_left = 759.0
+offset_top = 41.0
+offset_right = 1129.0
+offset_bottom = 123.0
 theme_override_font_sizes/normal_font_size = 50
 text = "Wrong: 0"
 horizontal_alignment = 2

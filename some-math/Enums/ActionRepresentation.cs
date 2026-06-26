@@ -1,4 +1,4 @@
-﻿namespace SomeMath;
+﻿namespace SomeMath.Enums;
 
 public enum ActionRepresentation
 {

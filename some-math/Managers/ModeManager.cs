@@ -1,3 +1,6 @@
+using SomeMath.Bases;
+using SomeMath.Enums;
+
 namespace SomeMath.Managers;
 
 public partial class ModeManager : Godot.Node, IManager

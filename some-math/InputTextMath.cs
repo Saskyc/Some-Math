@@ -1,10 +1,15 @@
 using System.Linq;
+using System.Reflection;
+using Godot;
 using Godot.Collections;
+using SomeMath.Attributes;
+using SomeMath.Bases;
+using SomeMath.Enums;
 using SomeMath.Managers;
 
 namespace SomeMath;
 
-public partial class InputTextMath : Godot.RichTextLabel
+public partial class InputTextMath : Godot.RichTextLabel, IReflectionMethods
 {
 	public ConfigManager Config;
 	public ScoreManager Score;
@@ -41,8 +46,11 @@ public partial class InputTextMath : Godot.RichTextLabel
 		base._Ready();
 	}
 
+	public PauseManager PauseManager;
+
 	public void OnInput(ActionRepresentation? representation)
 	{
+		if (PauseManager.Paused) return;
 		if (representation == null) return;
 
 		if (Num.TryGetValue((ActionRepresentation)representation, out int value))
@@ -79,11 +87,12 @@ public partial class InputTextMath : Godot.RichTextLabel
 			case ActionRepresentation.Enter:
 				if (Generator.IsRight(Number))
 				{
-					Score.Right++;
+					Score.RightCount++;
 				}
 				else
 				{
-					Score.Wrong++;
+					Score.WrongCount++;
+					PauseManager.Paused = true;
 				}
 				
 				Score.SetLabels();

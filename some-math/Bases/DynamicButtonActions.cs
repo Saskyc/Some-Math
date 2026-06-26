@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Godot;
 
-namespace SomeMath;
+namespace SomeMath.Bases;
 
 public partial class DynamicButtonActions : Button
 {
