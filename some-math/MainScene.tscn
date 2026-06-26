@@ -1,0 +1,353 @@
+[gd_scene format=3 uid="uid://d147fhnumfj1g"]
+
+[ext_resource type="Script" uid="uid://cacknxuwuhlge" path="res://TestButton.cs" id="1_3mqji"]
+[ext_resource type="Script" uid="uid://c0n71sofpqhdl" path="res://Managers/UltimateManager.cs" id="1_a814b"]
+[ext_resource type="Script" uid="uid://bcartmrookg0" path="res://InputTextMath.cs" id="1_x4av3"]
+[ext_resource type="Script" uid="uid://dkouahtbl2qb" path="res://Managers/InputManager.cs" id="2_5crlr"]
+[ext_resource type="Script" uid="uid://dwc655sq4egw8" path="res://Managers/ConfigManager.cs" id="4_5crlr"]
+[ext_resource type="Script" uid="uid://bwatwycxlrwck" path="res://NumberConfig.cs" id="5_hbc2u"]
+[ext_resource type="Script" uid="uid://cw1ov1lm1mota" path="res://Bases/DynamicButtonActions.cs" id="7_5crlr"]
+[ext_resource type="Script" uid="uid://b6ck4mj38bb34" path="res://Managers/ModeManager.cs" id="8_8xkvn"]
+[ext_resource type="Script" uid="uid://8apqag6o5x70" path="res://ModeChange.cs" id="9_p5x2j"]
+[ext_resource type="Script" uid="uid://csmjv0wiy1x02" path="res://Managers/NumberGeneratorManager.cs" id="10_yvb8b"]
+[ext_resource type="Script" uid="uid://b5n3dssjjk0u0" path="res://Managers/ScoreManager.cs" id="11_yvb8b"]
+[ext_resource type="Script" uid="uid://cs47d2wc5fwpt" path="res://ClearScoreButton.cs" id="12_3hf6u"]
+
+[node name="Node2D" type="Node2D" unique_id=984255980]
+script = ExtResource("1_a814b")
+
+[node name="Input" type="Node" parent="." unique_id=792164889]
+script = ExtResource("2_5crlr")
+
+[node name="NumberInputted" type="RichTextLabel" parent="Input" unique_id=427932276]
+offset_left = 351.0
+offset_top = 271.0
+offset_right = 485.0
+offset_bottom = 297.0
+text = "0"
+script = ExtResource("1_x4av3")
+
+[node name="NumberLabel" type="RichTextLabel" parent="Input" unique_id=1133339476]
+offset_left = 212.0
+offset_top = 271.0
+offset_right = 346.0
+offset_bottom = 311.0
+text = "Current Number:"
+
+[node name="Buttons" type="Node" parent="Input" unique_id=1148406143]
+
+[node name="Button" type="Button" parent="Input/Buttons" unique_id=256334022 node_paths=PackedStringArray("TextInput")]
+offset_left = 359.0
+offset_top = 445.0
+offset_right = 400.0
+offset_bottom = 482.0
+text = "1"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 1
+
+[node name="Button2" type="Button" parent="Input/Buttons" unique_id=1772536508 node_paths=PackedStringArray("TextInput")]
+offset_left = 424.0
+offset_top = 446.0
+offset_right = 465.0
+offset_bottom = 483.0
+text = "2"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 2
+
+[node name="Button3" type="Button" parent="Input/Buttons" unique_id=648065315 node_paths=PackedStringArray("TextInput")]
+offset_left = 497.0
+offset_top = 446.0
+offset_right = 538.0
+offset_bottom = 483.0
+text = "3"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 3
+
+[node name="Button4" type="Button" parent="Input/Buttons" unique_id=386756692 node_paths=PackedStringArray("TextInput")]
+offset_left = 360.0
+offset_top = 386.0
+offset_right = 401.0
+offset_bottom = 423.0
+text = "4"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 4
+
+[node name="Button5" type="Button" parent="Input/Buttons" unique_id=1471409457 node_paths=PackedStringArray("TextInput")]
+offset_left = 427.0
+offset_top = 385.0
+offset_right = 468.0
+offset_bottom = 422.0
+text = "5"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 5
+
+[node name="Button6" type="Button" parent="Input/Buttons" unique_id=999706188 node_paths=PackedStringArray("TextInput")]
+offset_left = 496.0
+offset_top = 383.0
+offset_right = 537.0
+offset_bottom = 420.0
+text = "6"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 6
+
+[node name="Button7" type="Button" parent="Input/Buttons" unique_id=1793236975 node_paths=PackedStringArray("TextInput")]
+offset_left = 359.0
+offset_top = 325.0
+offset_right = 400.0
+offset_bottom = 362.0
+text = "7"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 7
+
+[node name="Button8" type="Button" parent="Input/Buttons" unique_id=1724762679 node_paths=PackedStringArray("TextInput")]
+offset_left = 422.0
+offset_top = 325.0
+offset_right = 463.0
+offset_bottom = 362.0
+text = "8"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 8
+
+[node name="Button9" type="Button" parent="Input/Buttons" unique_id=1988440459 node_paths=PackedStringArray("TextInput")]
+offset_left = 494.0
+offset_top = 322.0
+offset_right = 535.0
+offset_bottom = 359.0
+text = "9"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 9
+
+[node name="Button10" type="Button" parent="Input/Buttons" unique_id=1245920485 node_paths=PackedStringArray("TextInput")]
+offset_left = 295.0
+offset_top = 446.0
+offset_right = 340.0
+offset_bottom = 483.0
+text = "0"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+
+[node name="Button11" type="Button" parent="Input/Buttons" unique_id=1618279560 node_paths=PackedStringArray("TextInput")]
+offset_left = 276.0
+offset_top = 329.0
+offset_right = 335.0
+offset_bottom = 366.0
+text = "Delete"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 10
+
+[node name="Button12" type="Button" parent="Input/Buttons" unique_id=1705095035 node_paths=PackedStringArray("TextInput")]
+offset_left = 277.0
+offset_top = 386.0
+offset_right = 336.0
+offset_bottom = 423.0
+text = "Clear"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 11
+
+[node name="Button13" type="Button" parent="Input/Buttons" unique_id=1314549662 node_paths=PackedStringArray("TextInput")]
+offset_left = 564.0
+offset_top = 444.0
+offset_right = 623.0
+offset_bottom = 481.0
+text = "Enter"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 12
+
+[node name="Button14" type="Button" parent="Input/Buttons" unique_id=2025619602 node_paths=PackedStringArray("TextInput")]
+offset_left = 567.0
+offset_top = 384.0
+offset_right = 626.0
+offset_bottom = 421.0
+text = "+/-"
+script = ExtResource("1_3mqji")
+TextInput = NodePath("../../NumberInputted")
+Representation = 13
+
+[node name="Configuration" type="Node" parent="." unique_id=1763673862]
+
+[node name="ConfigurationManager" type="Node" parent="Configuration" unique_id=2086889197 node_paths=PackedStringArray("Min", "Max")]
+script = ExtResource("4_5crlr")
+Min = NodePath("../MinNumber")
+Max = NodePath("../MaxNumber")
+
+[node name="MaxNumber" type="RichTextLabel" parent="Configuration" unique_id=1448774512 node_paths=PackedStringArray("Less", "More", "Label")]
+clip_contents = false
+offset_left = 24.0
+offset_top = 216.0
+offset_right = 173.0
+offset_bottom = 242.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_hbc2u")
+Less = NodePath("Less")
+More = NodePath("More")
+Label = NodePath("MaxLabel")
+
+[node name="Less" type="Button" parent="Configuration/MaxNumber" unique_id=1855573804]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 26.0
+offset_right = 62.0
+offset_bottom = 57.0
+text = "-"
+script = ExtResource("7_5crlr")
+
+[node name="More" type="Button" parent="Configuration/MaxNumber" unique_id=1415318548]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 26.0
+offset_right = 111.0
+offset_bottom = 57.0
+text = "+"
+script = ExtResource("7_5crlr")
+
+[node name="MaxLabel" type="Label" parent="Configuration/MaxNumber" unique_id=710820585]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -22.0
+offset_right = 94.0
+offset_bottom = 1.0
+text = "Max"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MinNumber" type="RichTextLabel" parent="Configuration" unique_id=2043915006 node_paths=PackedStringArray("Less", "More", "Label")]
+clip_contents = false
+offset_left = 22.0
+offset_top = 123.0
+offset_right = 171.0
+offset_bottom = 149.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("5_hbc2u")
+Less = NodePath("Less")
+More = NodePath("More")
+Label = NodePath("MinLabel")
+
+[node name="Less" type="Button" parent="Configuration/MinNumber" unique_id=1671190790]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 29.0
+offset_right = 67.0
+offset_bottom = 60.0
+text = "-"
+script = ExtResource("7_5crlr")
+
+[node name="More" type="Button" parent="Configuration/MinNumber" unique_id=742590738]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 29.0
+offset_right = 114.0
+offset_bottom = 60.0
+text = "+"
+script = ExtResource("7_5crlr")
+
+[node name="MinLabel" type="Label" parent="Configuration/MinNumber" unique_id=2018332213]
+layout_mode = 0
+offset_left = 56.0
+offset_top = -25.0
+offset_right = 96.0
+offset_bottom = -2.0
+text = "Min"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ModeManager" type="Node" parent="." unique_id=245442866]
+script = ExtResource("8_8xkvn")
+
+[node name="Plus" type="Button" parent="ModeManager" unique_id=1628373620]
+offset_left = 409.0
+offset_top = 21.0
+offset_right = 467.0
+offset_bottom = 76.0
+text = "+"
+script = ExtResource("9_p5x2j")
+
+[node name="Minus" type="Button" parent="ModeManager" unique_id=1225602208]
+offset_left = 535.0
+offset_top = 21.0
+offset_right = 593.0
+offset_bottom = 76.0
+text = "-"
+script = ExtResource("9_p5x2j")
+Mode = 1
+
+[node name="Multiply" type="Button" parent="ModeManager" unique_id=287881789]
+offset_left = 647.0
+offset_top = 21.0
+offset_right = 705.0
+offset_bottom = 76.0
+text = "*"
+script = ExtResource("9_p5x2j")
+Mode = 2
+
+[node name="NumberGenerator" type="Node" parent="." unique_id=2073617392 node_paths=PackedStringArray("Problem", "GenerateButton")]
+script = ExtResource("10_yvb8b")
+Problem = NodePath("MathProblem")
+GenerateButton = NodePath("Generate")
+
+[node name="LabelGenerated" type="Label" parent="NumberGenerator" unique_id=1948525274]
+offset_left = 380.0
+offset_top = 180.0
+offset_right = 420.0
+offset_bottom = 203.0
+text = "Problem:"
+horizontal_alignment = 1
+
+[node name="MathProblem" type="Label" parent="NumberGenerator" unique_id=93132604]
+offset_left = 347.0
+offset_top = 204.0
+offset_right = 499.0
+offset_bottom = 227.0
+horizontal_alignment = 1
+
+[node name="Generate" type="Button" parent="NumberGenerator" unique_id=2019596100]
+offset_left = 35.0
+offset_top = 312.0
+offset_right = 172.0
+offset_bottom = 353.0
+text = "Generate"
+script = ExtResource("7_5crlr")
+
+[node name="Score" type="Node" parent="." unique_id=539866113 node_paths=PackedStringArray("RightLabel", "WrongLabel")]
+script = ExtResource("11_yvb8b")
+RightLabel = NodePath("Right")
+WrongLabel = NodePath("Wrong")
+
+[node name="Right" type="Label" parent="Score" unique_id=123920756]
+offset_left = 973.0
+offset_top = 100.0
+offset_right = 1146.0
+offset_bottom = 123.0
+text = "Right: 0"
+horizontal_alignment = 2
+
+[node name="Wrong" type="Label" parent="Score" unique_id=1388591950]
+offset_left = 964.0
+offset_top = 127.0
+offset_right = 1148.0
+offset_bottom = 150.0
+text = "Wrong: 0"
+horizontal_alignment = 2
+
+[node name="Clear" type="Button" parent="Score" unique_id=857377863]
+offset_left = 1046.0
+offset_top = 163.0
+offset_right = 1141.0
+offset_bottom = 199.0
+text = "Clear Score"
+script = ExtResource("12_3hf6u")
